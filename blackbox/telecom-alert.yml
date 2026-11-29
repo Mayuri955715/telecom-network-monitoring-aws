@@ -1,0 +1,36 @@
+apiVersion: monitoring.coreos.com/v1
+kind: PrometheusRule
+metadata:
+  name: telecom-alert-rules
+  namespace: monitoring
+  labels:
+    release: monitoring
+spec:
+  groups:
+    - name: telecom-alerts
+      rules:
+        - alert: TelecomNginxEndpointDown
+          expr: probe_success{job="telecom-nginx-health"} == 0
+          for: 1m
+          labels:
+            severity: critical
+          annotations:
+            summary: "Telecom AWS endpoint is down"
+            description: "The AWS Nginx endpoint has been unreachable for more than one minute."
+        - alert: TelecomBackend1Down
+          expr: probe_success{job="telecom-backend-health", instance="http://16.16.26.165/backend1-health"} == 0
+          for: 1m
+          labels:
+            severity: critical
+          annotations:
+            summary: "Telecom Apache Backend 1 is down"
+            description: "Apache Backend 1 has been unreachable for more than one minute."
+
+        - alert: TelecomBackend2Down
+          expr: probe_success{job="telecom-backend-health", instance="http://16.16.26.165/backend2-health"} == 0
+          for: 1m
+          labels:
+            severity: critical
+          annotations:
+            summary: "Telecom Apache Backend 2 is down"
+            description: "Apache Backend 2 has been unreachable for more than one minute."

@@ -1,0 +1,18 @@
+apiVersion: monitoring.coreos.com/v1
+kind: Probe
+metadata:
+  name: telecom-backend-probe
+  namespace: monitoring
+  labels:
+    release: monitoring
+spec:
+  jobName: telecom-backend-health
+  interval: 30s
+  module: http_2xx
+  prober:
+    url: blackbox-exporter.monitoring.svc:9115
+  targets:
+    staticConfig:
+      static:
+        - http://16.16.26.165/backend1-health
+        - http://16.16.26.165/backend2-health
