@@ -36,6 +36,14 @@ resource "aws_security_group" "nginx" {
     protocol    = "tcp"
     cidr_blocks = [var.private_subnet_cidr]
   }
+
+  ingress {
+    description = "Allow public HTTPS"
+    from_port   = 443
+    to_port     = 443
+    protocol    = "tcp"
+    cidr_blocks = ["0.0.0.0/0"]
+  }
   # Allow outbound traffic
   egress {
     from_port   = 0

@@ -82,3 +82,22 @@ Restarted Apache and verified recovery with `probe_success = 1`.
 ## Disclaimer
 
 This is a hands-on learning project built using AWS and a local Kubernetes monitoring environment. It is not a production telecom deployment.
+
+## HTTPS Configuration
+
+- Configured HTTPS on the public Nginx server using SSL/TLS.
+- Generated a self-signed SSL certificate using OpenSSL.
+- Configured Nginx to listen on port 443.
+- Enabled public HTTPS access through the AWS Security Group.
+- Verified HTTPS connectivity and both backend health endpoints using curl.
+
+Note: The self-signed certificate is intended for learning and testing. Production environments should use certificates issued by a trusted Certificate Authority.
+
+## Alert Failure and Recovery Validation
+
+- Stopped Apache on Backend 1 to simulate a service outage.
+- Verified that Prometheus detected the failure (`probe_success = 0`).
+- Confirmed that the `TelecomBackend1Down` alert entered Firing state.
+- Restarted Apache on Backend 1.
+- Verified that the backend recovered (`probe_success = 1`).
+- Confirmed that the alert returned to Inactive state.
