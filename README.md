@@ -41,6 +41,12 @@ It uses Terraform to provision AWS infrastructure and Prometheus, Grafana, and B
 - Grafana monitoring dashboard.
 - Prometheus alert rules for service failures.
 - Backend failure and recovery testing.
+- Grafana dashboard for visualizing telecom infrastructure and application health metrics.
+- Dashboard exported as JSON and stored in the `grafana/` directory for backup and reuse.
+- AWS CloudWatch alarm configured to monitor EC2 CPU utilization.
+- SNS email subscription configured to receive CloudWatch alarm notifications.
+- Prometheus alert rules configured to detect Nginx and backend service failures.
+- Alertmanager used to manage active alerts and track service recovery.
 
 ## Project Structure
 
