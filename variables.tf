@@ -23,3 +23,9 @@ variable "availability_zone" {
 }
 
 
+
+variable "alarm_email" {
+  description = "Email address for CloudWatch alarm notifications (optional)"
+  type        = string
+  default     = ""
+}
